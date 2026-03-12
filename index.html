@@ -2,115 +2,116 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>One Piece Fan Website</title>
+<title>Website JavaScript Keren</title>
+
 <style>
 body{
     margin:0;
-    font-family: Arial, sans-serif;
-    background:#0b0c10;
+    font-family:Arial, sans-serif;
+    background:#0f2027;
+    background:linear-gradient(120deg,#0f2027,#203a43,#2c5364);
     color:white;
-}
-
-header{
-    background:#e63946;
-    padding:20px;
-    text-align:center;
-}
-
-nav{
-    background:#1d3557;
-    padding:10px;
-    text-align:center;
-}
-
-nav a{
-    color:white;
-    margin:0 15px;
-    text-decoration:none;
-    font-weight:bold;
-}
-
-nav a:hover{
-    color:#ffd166;
-}
-
-.banner{
-    background:url("https://wallpapercave.com/wp/wp5147023.jpg") center/cover;
-    height:350px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:40px;
-    font-weight:bold;
-    text-shadow:2px 2px 5px black;
+    overflow:hidden;
 }
 
 .container{
-    padding:30px;
-}
-
-.character{
-    background:#1f2833;
-    margin:15px 0;
-    padding:20px;
-    border-radius:10px;
-}
-
-footer{
-    background:#111;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
     text-align:center;
-    padding:15px;
-    margin-top:20px;
+}
+
+h1{
+    font-size:50px;
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{ text-shadow:0 0 10px #00f2ff;}
+    to{ text-shadow:0 0 30px #00f2ff;}
+}
+
+button{
+    padding:15px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    background:#00f2ff;
+    color:black;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+    background:white;
+}
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
 }
 </style>
 </head>
 
 <body>
 
-<header>
-<h1>☠ One Piece Fan Website ☠</h1>
-<p>Petualangan Bajak Laut Topi Jerami</p>
-</header>
-
-<nav>
-<a href="#">Home</a>
-<a href="#">Karakter</a>
-<a href="#">Cerita</a>
-<a href="#">Galeri</a>
-</nav>
-
-<div class="banner">
-Welcome to the Grand Line
-</div>
+<canvas id="bg"></canvas>
 
 <div class="container">
-<h2>Karakter Utama</h2>
-
-<div class="character">
-<h3>Monkey D. Luffy</h3>
-<p>Kapten Bajak Laut Topi Jerami yang bercita-cita menjadi Raja Bajak Laut.</p>
+<h1>Website JavaScript</h1>
+<p>Klik tombol untuk efek rahasia</p>
+<button onclick="rahasia()">Klik Saya</button>
 </div>
 
-<div class="character">
-<h3>Roronoa Zoro</h3>
-<p>Pendekar pedang dengan gaya tiga pedang dan tangan kanan Luffy.</p>
-</div>
+<script>
 
-<div class="character">
-<h3>Nami</h3>
-<p>Navigasi kru yang ahli membaca cuaca dan sangat menyukai harta.</p>
-</div>
+const canvas = document.getElementById("bg");
+const ctx = canvas.getContext("2d");
 
-<div class="character">
-<h3>Sanji</h3>
-<p>Koki kru Topi Jerami yang bertarung menggunakan tendangan.</p>
-</div>
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
 
-</div>
+let particles = [];
 
-<footer>
-<p>© 2026 One Piece Fan Website</p>
-</footer>
+for(let i=0;i<120;i++){
+    particles.push({
+        x:Math.random()*canvas.width,
+        y:Math.random()*canvas.height,
+        size:Math.random()*3,
+        speedX:(Math.random()-0.5)*2,
+        speedY:(Math.random()-0.5)*2
+    });
+}
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    particles.forEach(p=>{
+        p.x+=p.speedX;
+        p.y+=p.speedY;
+
+        if(p.x<0||p.x>canvas.width) p.speedX*=-1;
+        if(p.y<0||p.y>canvas.height) p.speedY*=-1;
+
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+        ctx.fillStyle="#00f2ff";
+        ctx.fill();
+    });
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+
+function rahasia(){
+    alert("🔥 Kamu menemukan fitur rahasia JavaScript!");
+}
+
+</script>
 
 </body>
 </html>
