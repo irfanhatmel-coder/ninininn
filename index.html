@@ -2,113 +2,153 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Website JavaScript Keren</title>
+<title>Hacker Terminal</title>
 
 <style>
 body{
     margin:0;
-    font-family:Arial, sans-serif;
-    background:#0f2027;
-    background:linear-gradient(120deg,#0f2027,#203a43,#2c5364);
-    color:white;
+    background:black;
+    color:#00ff00;
+    font-family:monospace;
     overflow:hidden;
-}
-
-.container{
-    position:absolute;
-    top:50%;
-    left:50%;
-    transform:translate(-50%,-50%);
-    text-align:center;
-}
-
-h1{
-    font-size:50px;
-    animation:glow 2s infinite alternate;
-}
-
-@keyframes glow{
-    from{ text-shadow:0 0 10px #00f2ff;}
-    to{ text-shadow:0 0 30px #00f2ff;}
-}
-
-button{
-    padding:15px 30px;
-    font-size:18px;
-    border:none;
-    border-radius:10px;
-    background:#00f2ff;
-    color:black;
-    cursor:pointer;
-    transition:0.3s;
-}
-
-button:hover{
-    transform:scale(1.1);
-    background:white;
 }
 
 canvas{
     position:fixed;
     top:0;
     left:0;
+    z-index:-1;
+}
+
+.terminal{
+    padding:20px;
+}
+
+#output{
+    margin-bottom:10px;
+}
+
+input{
+    background:black;
+    border:none;
+    color:#00ff00;
+    font-family:monospace;
+    font-size:16px;
+    outline:none;
+    width:90%;
 }
 </style>
 </head>
 
 <body>
 
-<canvas id="bg"></canvas>
+<canvas id="matrix"></canvas>
 
-<div class="container">
-<h1>Website JavaScript</h1>
-<p>Klik tombol untuk efek rahasia</p>
-<button onclick="rahasia()">Klik Saya</button>
+<div class="terminal">
+<div id="output">
+> System booting...<br>
+> Access granted<br>
+> Type command:
+</div>
+
+<span>> </span>
+<input id="command" autofocus>
 </div>
 
 <script>
 
-const canvas = document.getElementById("bg");
+// MATRIX EFFECT
+const canvas = document.getElementById("matrix");
 const ctx = canvas.getContext("2d");
 
-canvas.width = window.innerWidth;
 canvas.height = window.innerHeight;
+canvas.width = window.innerWidth;
 
-let particles = [];
+const letters = "01アカサタナハマヤャラワ";
+const fontSize = 16;
+const columns = canvas.width / fontSize;
 
-for(let i=0;i<120;i++){
-    particles.push({
-        x:Math.random()*canvas.width,
-        y:Math.random()*canvas.height,
-        size:Math.random()*3,
-        speedX:(Math.random()-0.5)*2,
-        speedY:(Math.random()-0.5)*2
-    });
+const drops = [];
+for(let x = 0; x < columns; x++){
+    drops[x] = 1;
 }
 
-function animate(){
-    ctx.clearRect(0,0,canvas.width,canvas.height);
+function draw(){
+    ctx.fillStyle = "rgba(0,0,0,0.05)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
 
-    particles.forEach(p=>{
-        p.x+=p.speedX;
-        p.y+=p.speedY;
+    ctx.fillStyle = "#0f0";
+    ctx.font = fontSize + "px monospace";
 
-        if(p.x<0||p.x>canvas.width) p.speedX*=-1;
-        if(p.y<0||p.y>canvas.height) p.speedY*=-1;
+    for(let i=0;i<drops.length;i++){
+        const text = letters[Math.floor(Math.random()*letters.length)];
+        ctx.fillText(text,i*fontSize,drops[i]*fontSize);
 
-        ctx.beginPath();
-        ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
-        ctx.fillStyle="#00f2ff";
-        ctx.fill();
-    });
+        if(drops[i]*fontSize > canvas.height && Math.random()>0.975){
+            drops[i]=0;
+        }
 
-    requestAnimationFrame(animate);
+        drops[i]++;
+    }
 }
 
-animate();
+setInterval(draw,33);
 
-function rahasia(){
-    alert("🔥 Kamu menemukan fitur rahasia JavaScript!");
+// TERMINAL COMMAND
+const input = document.getElementById("command");
+const output = document.getElementById("output");
+
+input.addEventListener("keydown",function(e){
+
+if(e.key === "Enter"){
+
+const cmd = input.value;
+output.innerHTML += "<br>> " + cmd;
+
+if(cmd === "help"){
+output.innerHTML += "<br>Commands: help, hack, clear, about";
+}
+
+else if(cmd === "hack"){
+fakeHack();
+}
+
+else if(cmd === "about"){
+output.innerHTML += "<br>JavaScript Hacker Terminal v1.0";
+}
+
+else if(cmd === "clear"){
+output.innerHTML="";
+}
+
+else{
+output.innerHTML += "<br>Command not found";
+}
+
+input.value="";
+window.scrollTo(0,document.body.scrollHeight);
+
+}
+
+});
+
+// FAKE HACK ANIMATION
+function fakeHack(){
+
+let progress = 0;
+
+const interval = setInterval(()=>{
+
+progress+=10;
+output.innerHTML += "<br>Hacking system... "+progress+"%";
+
+if(progress>=100){
+clearInterval(interval);
+output.innerHTML += "<br>Access Granted 🔓";
+}
+
+},300);
+
 }
 
 </script>
